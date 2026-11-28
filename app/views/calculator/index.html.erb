@@ -1,0 +1,23 @@
+<h1>Calculator</h1>
+
+<%= form_with url: calculate_path, method: :post, local: true do |f| %>
+  <p>
+    <%= f.label :num1, "First number" %><br>
+    <%= f.text_field :num1, value: @num1 %>
+  </p>
+  <p>
+    <%= f.label :operation, "Operation" %><br>
+    <%= f.select :operation, [["Add (+)", "add"], ["Subtract (-)", "subtract"], ["Multiply (x)", "multiply"], ["Divide (/)", "divide"]], selected: @operation %>
+  </p>
+  <p>
+    <%= f.label :num2, "Second number" %><br>
+    <%= f.text_field :num2, value: @num2 %>
+  </p>
+  <p><%= f.submit "Calculate" %></p>
+<% end %>
+
+<% if @error %>
+  <p style="color: red;"><strong><%= @error %></strong></p>
+<% elsif defined?(@result) && !@result.nil? %>
+  <p><strong>Result: <%= @result %></strong></p>
+<% end %>
